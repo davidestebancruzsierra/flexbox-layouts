@@ -1,0 +1,750 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px; /* account for fixed header height */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background-color: #000;
+}
+
+header {
+    background-color: #000;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.image-container {
+    display: flex;
+    align-items: center;
+    margin: 8px 12px;
+}
+
+.image-container img {
+    height: 56px;
+    width: auto;
+    display: block;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.image-container a {
+    display: block;
+    line-height: 0;
+}
+
+/* Clase para imágenes pequeñas (uso: class="small-img") */
+.small-img {
+    max-width: 187.5px;
+    width: 75%;
+    height: auto;
+    display: block;
+    margin: 18px auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* Variante más pequeña para imágenes insertadas en texto */
+.small-img-sm {
+    max-width: 225px;
+    width: 75%;
+    height: auto;
+    display: block;
+}
+
+/* Contenedor de cabecera con imágenes para la página Antarctica */
+.antarctica-photos {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 0 22px 0;
+    flex-wrap: nowrap;
+}
+
+.antarctica-photos img {
+    max-width: 420px;
+    width: auto;
+    flex: 0 0 420px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .antarctica-photos img {
+        max-width: 220px;
+        flex: 0 0 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .antarctica-photos {
+        flex-wrap: wrap;
+    }
+    .antarctica-photos img {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* Flex-based media component */
+.media {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.media img {
+    flex: 0 0 220px;
+    max-width: 40%;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    margin: 0;
+    align-self: flex-start;
+}
+
+.media .media-body {
+    flex: 1 1 auto;
+}
+
+/* Modifier: image on the right, text on the left */
+.media--right {
+    flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+    .media {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .media img {
+        max-width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .media .media-body {
+        width: 100%;
+    }
+
+    .media--right {
+        flex-direction: column;
+    }
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    position: relative;
+}
+
+nav a {
+    color: #5cb3cc;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #FF00FF;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #111;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+    border: 1px solid #333;
+    border-radius: 6px;
+    top: 25px;
+    left: 0;
+    z-index: 2000;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px 10px;
+    color: #5cb3cc;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #FF00FF;
+    color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+    padding-top: 84px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    background-color: #f0f0f0;
+    padding: 30px 40px;
+    border-radius: 8px;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.main-content h2 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin: 25px 0 15px 0;
+    padding-top: 15px;
+    border-top: 2px solid #5cb3cc;
+}
+
+.main-content p {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.sidebar {
+    width: 100%;
+    background-color: #2a2a2a;
+    padding: 30px 20px;
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+    border-radius: 8px;
+    border: 2px solid #5cb3cc;
+    box-shadow: 0 4px 12px rgba(92, 179, 204, 0.3), 0 0 0 3px rgba(255, 0, 255, 0.2);
+    transition: all 0.3s ease;
+    order: 2;
+}
+
+/* Indicador visual cuando el sidebar está en modo sticky (scrolling) */
+.sidebar::before {
+    content: "FIXED";
+    position: absolute;
+    top: -30px;
+    right: 10px;
+    background: linear-gradient(45deg, #FF00FF, #4a9fd8);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    display: none;
+}
+
+/* Mostrar indicador cuando se hace scroll (simulado con hover para demo) */
+.page:not(:hover) .sidebar::before {
+    opacity: 0;
+}
+
+.sidebar h2 {
+    color: #999;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 400;
+    border-bottom: 1px solid #5cb3cc;
+    padding-bottom: 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.sidebar ul li {
+    margin-bottom: 0;
+}
+
+.sidebar ul li a {
+    color: #5cb3cc;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    color: #FF00FF;
+    padding-left: 10px;
+}
+
+footer {
+    background-color: #000;
+    padding: 20px 30px;
+    border-top: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #5cb3cc;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.footer-links a:hover {
+    color: #FF00FF;
+}
+
+.copyright {
+    color: #888;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (min-width: 769px) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+    }
+
+    .footer-links {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .copyright {
+        text-align: right;
+    }
+}
+
+.welcome-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8fdff 0%, #e3f2fd 100%);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #4a9fd8;
+}
+
+.welcome-container h1 {
+    color: #2c3e50;
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-content p {
+    color: #34495e;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.penguin-facts {
+    background-color: #ffffff;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 5px solid #FF00FF;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.penguin-facts h2 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-size: 1.3em;
+    border: none;
+    padding: 0;
+}
+
+.penguin-facts ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.penguin-facts li {
+    color: #34495e;
+    padding: 6px 0;
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.95em;
+}
+
+.penguin-facts li:before {
+    content: "►";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FF00FF;
+    font-size: 0.8em;
+}
+
+.cta-section {
+    background: linear-gradient(45deg, #FF00FF, #4a9fd8);
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.cta-section p {
+    color: white;
+    font-size: 1.1em;
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-container:hover {
+    transform: translateY(-3px);
+    transition: transform 0.3s ease;
+}
+
+.penguin-facts li:hover {
+    color: #FF00FF;
+    transform: translateX(3px);
+    transition: all 0.3s ease;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #FF00FF, #4a9fd8);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 0, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    cursor: pointer;
+}
+
+/* Añadir label visible para mayor claridad */
+.back-to-top::after {
+    content: "TOP";
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: bold;
+    color: #FF00FF;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 0, 255, 0.6);
+    background: linear-gradient(45deg, #ff1aff, #5cb3cc);
+}
+
+/* Animación de pulso para llamar la atención */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(255, 0, 255, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(255, 0, 255, 0.8);
+    }
+}
+
+.back-to-top {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 8px 12px;
+    }
+
+    .page {
+        padding-top: 104px;
+        flex-direction: column;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        order: -1;
+        position: relative;
+        top: 0;
+        max-height: none;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+
+    .welcome-container {
+        padding: 20px 15px;
+    }
+
+    .welcome-container h1 {
+        font-size: 2em;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+    }
+
+    .back-to-top::after {
+        font-size: 8px;
+        bottom: -20px;
+    }
+
+    /* Mantener animación visible en móviles */
+    .sidebar::before {
+        top: -28px;
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .welcome-container h1 {
+        font-size: 1.8em;
+    }
+
+    .welcome-content p {
+        font-size: 1em;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+
+    .back-to-top {
+        bottom: 12px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .back-to-top::after {
+        font-size: 7px;
+        bottom: -18px;
+        padding: 2px 5px;
+    }
+}
+
+/* ========================================
+   AUSTRALIA PAGE - Sidebar on the right
+   ======================================== */
+
+.page--sidebar-right {
+    display: flex;
+    flex-direction: row;
+}
+
+.page--sidebar-right .container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.page--sidebar-right .main-content {
+    width: auto;
+}
+
+.page--sidebar-right .sidebar {
+    width: 200px;
+    position: sticky;
+    top: 92px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    order: 0;
+}
+
+.page--sidebar-right .sidebar ul {
+    display: block;
+}
+
+.page--sidebar-right .sidebar ul li {
+    margin-bottom: 12px;
+}
+
+.page--sidebar-right .sidebar::before {
+    display: block;
+}
+
+/* Ambas imágenes de pingüinos en Australia con las mismas medidas exactas */
+.page--sidebar-right img[src*="littlepenguinaustralia"],
+.page--sidebar-right img[src*="littlepenguinaustralia2"] {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin: 0;
+    display: block;
+}
+
+/* Mapa de Australia más ancho horizontalmente */
+.page--sidebar-right img[src*="australiamap"] {
+    width: 520px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin: 0;
+    display: block;
+}
+
+/* Reducir imágenes específicamente para Australia */
+.page--sidebar-right .small-img {
+    max-width: 300px;
+    width: 95%;
+    margin: 6px auto;
+}
+
+.page--sidebar-right .small-img-sm {
+    max-width: 360px;
+    width: 95%;
+    margin: 6px auto;
+}
+
+/* Responsive: sidebar abajo en móvil */
+@media (max-width: 768px) {
+    .page--sidebar-right {
+        flex-direction: column;
+    }
+
+    .page--sidebar-right .container {
+        flex-direction: column;
+    }
+
+    .page--sidebar-right .sidebar {
+        width: 100%;
+        position: static;
+        max-height: none;
+    }
+
+    .page--sidebar-right .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .page--sidebar-right .sidebar ul li {
+        margin-bottom: 0;
+    }
+}
